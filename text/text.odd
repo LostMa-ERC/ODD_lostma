@@ -402,18 +402,12 @@
           <!-- date -->
           
           <elementSpec ident="date" mode="change">
-            <desc>The element date takes a textnode and four attributes : from, to, source and cert.</desc>
-            <content>
-              <textNode/>
-            </content>
+            <desc>The element date takes four attributes : from, to, source and cert.</desc>
             <attList>
               <attDef ident="from" mode="change" usage="opt">
                 <desc></desc>
               </attDef>
               <attDef ident="to" mode="change" usage="opt">
-                <desc></desc>
-              </attDef>
-              <attDef ident="source" mode="change" usage="opt">
                 <desc></desc>
               </attDef>
               <attDef ident="cert" mode="change" usage="opt">
@@ -433,7 +427,7 @@
             <remarks>
               <p>The element allows to input the DB's attribute TextTable_date_of_creation in @from and @to.</p>
               <p>It also takes DB's TextTable_date_of_creation_certainty in the @cert.</p>
-              <p>It also takes DB's TextTable_date_of_creation_source in the @source.</p>
+              <p>It also takes DB's TextTable_date_of_creation_source in note node.</p>
               <p>It also takes DB's TextTable_date_freetext in the textnode.</p>
             </remarks>
           </elementSpec>
