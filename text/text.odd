@@ -539,20 +539,7 @@
           
           <elementSpec ident="textDesc" mode="change">
             <desc>Contains a description of a text.</desc>
-            <content>
-              <sequence>
-                <elementRef key="channel" minOccurs="0" maxOccurs="1"/>
-                <elementRef key="constitution" minOccurs="0" maxOccurs="1"/>
-                <elementRef key="derivation" minOccurs="0" maxOccurs="1"/>
-                <elementRef key="domain" minOccurs="0" maxOccurs="1"/>
-                <elementRef key="factuality" minOccurs="0" maxOccurs="1"/>
-                <elementRef key="interaction" minOccurs="0" maxOccurs="1"/>
-                <elementRef key="preparedness" minOccurs="0" maxOccurs="1"/>
-                <elementRef key="purpose" minOccurs="0" maxOccurs="1"/>
-              </sequence>
-            </content>
             <remarks>
-              <p>Only the elements constitution and derivation are used but the rest is kept in order to be TEI's guidelines compliant.</p>
               <p>The constitution element stores the DB's Witness_status_witness.</p>
               <p>The derivation element stores the DB's TextTable_is_derived_from H-ID and TextTable_nature_of_derivations.</p>
             </remarks>
@@ -562,16 +549,6 @@
           
           <elementSpec ident="derivation" mode="change">
             <desc>Describes the textual derivation of a text.</desc>
-            <content>
-              <textNode/>
-            </content>
-            <attList>
-              <attDef ident="corresp" mode="change" usage="opt">
-                <datatype>
-                  <dataRef key="teidata.pointer"/>
-                </datatype>
-              </attDef>
-            </attList>
             <remarks>
               <p>The derivation element stores a text node to receive TextTable_nature_of_derivations and the 
                 @corresp receives TextTable_is_derived_from H-ID, and points to another text xml:id (hid_123 format).</p>

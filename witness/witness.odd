@@ -325,12 +325,6 @@
           
           <elementSpec ident="language" mode="change">
             <desc>The element language is used to receive an @ident, a textnode and child element lang.</desc>
-            <content>
-              <sequence>
-                <textNode/>
-                <elementRef key="lang" minOccurs="0" maxOccurs="unbounded"/>
-              </sequence>
-            </content>
             <attList>
               <attDef ident="ident" mode="change" usage="rec">
                 <datatype>
