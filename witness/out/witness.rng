@@ -5,7 +5,7 @@
          xmlns:xlink="http://www.w3.org/1999/xlink"
          datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
          ns="http://www.tei-c.org/ns/1.0"><!--
-Schema generated from ODD source 2026-12-01T14:44:13Z. .
+Schema generated from ODD source 2026-12-02T09:18:51Z. .
 TEI Edition: Version 4.5.0. Last updated on
         25th October 2022, revision 3e98e619e
 TEI Edition Location: https://www.tei-c.org/Vault/P5/Version 4.5.0/
@@ -3828,12 +3828,34 @@ Suggested values include: 1] ISBN; 2] ISSN; 3] DOI; 4] URI; 5] VIAF; 6] ESTC; 7]
       <element name="msDesc">
          <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(manuscript description) msDesc can have an optionnal @type attribute that receives the data from witness_status_witness [10.1. Overview]</a:documentation>
          <group>
-            <oneOrMore>
-               <ref name="msIdentifier"/>
-            </oneOrMore>
-            <oneOrMore>
-               <ref name="msFrag"/>
-            </oneOrMore>
+            <ref name="msIdentifier"/>
+            <zeroOrMore>
+               <ref name="model.headLike"/>
+            </zeroOrMore>
+            <choice>
+               <oneOrMore>
+                  <ref name="model.pLike"/>
+               </oneOrMore>
+               <group>
+                  <optional>
+                     <ref name="msContents"/>
+                  </optional>
+                  <optional>
+                     <ref name="physDesc"/>
+                  </optional>
+                  <optional>
+                     <ref name="history"/>
+                  </optional>
+                  <optional>
+                     <ref name="additional"/>
+                  </optional>
+                  <choice>
+                     <zeroOrMore>
+                        <ref name="msFrag"/>
+                     </zeroOrMore>
+                  </choice>
+               </group>
+            </choice>
          </group>
          <ref name="att.global.attributes"/>
          <ref name="att.sortable.attributes"/>
@@ -4103,27 +4125,26 @@ Suggested values include: 1] cm (centimetres); 2] mm (millimetres); 3] in (inche
    </define>
    <define name="msIdentifier">
       <element name="msIdentifier">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(manuscript identifier) msIdentifier is used to describe the witness and its parts. It contains children elements collection, settlement, repository, idno. [10.4. The Manuscript Identifier]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(manuscript identifier) msIdentifier is used to describe the witness and its parts. [10.4. The Manuscript Identifier]</a:documentation>
          <group>
-            <optional>
-               <ref name="settlement"/>
-            </optional>
             <group>
                <optional>
-                  <ref name="repository"/>
+                  <ref name="settlement"/>
                </optional>
                <optional>
                   <ref name="repository"/>
-                  <optional>
-                     <ref name="repository"/>
-                  </optional>
                </optional>
+               <zeroOrMore>
+                  <ref name="collection"/>
+               </zeroOrMore>
+               <zeroOrMore>
+                  <ref name="idno"/>
+               </zeroOrMore>
             </group>
-            <oneOrMore>
-               <ref name="idno"/>
-            </oneOrMore>
             <zeroOrMore>
-               <ref name="altIdentifier"/>
+               <choice>
+                  <ref name="altIdentifier"/>
+               </choice>
             </zeroOrMore>
          </group>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
@@ -4158,6 +4179,27 @@ Suggested values include: 1] cm (centimetres); 2] mm (millimetres); 3] in (inche
                      </data>
                   </oneOrMore>
                </list>
+            </attribute>
+         </optional>
+         <empty/>
+      </element>
+   </define>
+   <define name="collection">
+      <element name="collection">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(collection) Collection is a child element of msIdentifier. It allows either a textual node or a child element location [10.4. The Manuscript Identifier]</a:documentation>
+         <choice>
+            <text/>
+            <optional>
+               <ref name="location"/>
+            </optional>
+         </choice>
+         <ref name="att.global.attributes"/>
+         <ref name="att.naming.attributes"/>
+         <ref name="att.typed.attribute.subtype"/>
+         <optional>
+            <attribute name="type">
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">characterizes the element in some sense, using any convenient classification scheme or typology.</a:documentation>
+               <data type="token"/>
             </attribute>
          </optional>
          <empty/>
@@ -4427,6 +4469,19 @@ Suggested values include: 1] paper; 2] parch (parchment); 3] mixed</a:documentat
                </data>
             </attribute>
          </optional>
+         <empty/>
+      </element>
+   </define>
+   <define name="history">
+      <element name="history">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(history) groups elements describing the full history of a manuscript, manuscript part, or other object. [10.8. History]</a:documentation>
+         <choice>
+            <oneOrMore>
+               <ref name="model.pLike"/>
+            </oneOrMore>
+            <empty/>
+         </choice>
+         <ref name="att.global.attributes"/>
          <empty/>
       </element>
    </define>

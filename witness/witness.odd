@@ -443,12 +443,6 @@
           
           <elementSpec ident="msDesc" mode="change">
             <desc>msDesc can have an optionnal @type attribute that receives the data from witness_status_witness</desc>
-            <content>
-              <sequence>
-                <elementRef key="msIdentifier" minOccurs="1" maxOccurs="unbounded"/>
-                <elementRef key="msFrag" minOccurs="1" maxOccurs="unbounded"/>
-              </sequence>
-            </content>
             <attList>
               <attDef ident="type" mode="change" usage="rec">
                 <desc>The attribute type is required to indicate the witness's status described by the msDesc element.</desc>
@@ -504,20 +498,9 @@
           <!-- msIdentifier -->
           
           <elementSpec ident="msIdentifier" mode="change">
-            <desc>msIdentifier is used to describe the witness and its parts. 
-              It contains children elements collection, settlement, repository, idno.</desc>
-            <content>
-              <sequence>
-                <elementRef key="settlement" minOccurs="0" maxOccurs="1"/>
-                <elementRef key="repository" minOccurs="0" maxOccurs="2"/>
-                <elementRef key="idno" minOccurs="1" maxOccurs="unbounded"/>
-                <elementRef key="altIdentifier" minOccurs="0" maxOccurs="unbounded"/>
-              </sequence>
-            </content>
+            <desc>msIdentifier is used to describe the witness and its parts.</desc>
             <remarks>
-              <p>The idno element must be declared for each msIdentifier in order to input 
-                the Heurist ID of each witness (as stored in the DB's Witness_H-ID). The collection element is optional and allows 
-                either a child element location or a textual node.</p>
+              <p>Within the main msIdentifier of msDesc, the idno element stores the Heurist ID of the witness (as stored in the DB's Witness_H-ID)</p>
             </remarks>
           </elementSpec>
           
